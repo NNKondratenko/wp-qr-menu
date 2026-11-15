@@ -52,7 +52,8 @@ class QRM_Shortcodes {
 		}
 		return array(
 			'key'         => $menu->slug,
-			'title'       => '' !== $atts['title'] ? $atts['title'] : $menu->name,
+			// The page title usually already says «Ресторан»: show a heading only when asked for.
+			'title'       => $atts['title'],
 			'subtitle'    => '' !== $atts['subtitle'] ? $atts['subtitle'] : wp_strip_all_tags( $menu->description ),
 			'currency'    => $s['currency'],
 			'cart'        => in_array( strtolower( $atts['cart'] ), array( 'yes', '1', 'true', 'да' ), true ),

@@ -81,6 +81,15 @@ class QRM_Admin {
 				's'           => '[qr_menu',
 			)
 		);
+		// Menus with a cart first: those are the ones that go on the tables.
+		usort(
+			$pages,
+			static function ( $a, $b ) {
+				$ca = false !== strpos( $a->post_content, 'cart="yes"' );
+				$cb = false !== strpos( $b->post_content, 'cart="yes"' );
+				return $ca === $cb ? strcmp( $a->post_title, $b->post_title ) : ( $ca ? -1 : 1 );
+			}
+		);
 		$default = $pages ? get_permalink( $pages[0] ) : home_url( '/' );
 		?>
 		<div class="wrap qrm-qr-page">

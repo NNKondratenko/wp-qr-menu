@@ -22,6 +22,7 @@ R=$(get restaurant)
 echo "$R" | grep -q 'class="qrm" data-key="restaurant"' || fail "menu container missing"
 echo "$R" | grep -q 'Борщ с пампушками' || fail "items missing"
 echo "$R" | grep -q '"cart":true' || fail "cart flag"
+echo "$R" | grep -q '"title":"","subtitle"' || fail "the theme shows the page title: no second heading by default"
 echo "$R" | grep -q '"lifetimeMin":15' || fail "lifetime"
 echo "$R" | grep -q 'qr-menu-cart/assets/qr-menu.js' || fail "script not enqueued"
 echo "$R" | grep -q 'qr-menu-cart/assets/qr-menu.css' || fail "style not enqueued"
