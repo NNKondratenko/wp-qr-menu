@@ -1,0 +1,15 @@
+.qrm-qr-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 20px; }
+.qrm-qr-form label { display: inline-flex; gap: 6px; align-items: center; }
+.qrm-qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.qrm-qr-card { margin: 0; padding: 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 12px; text-align: center; break-inside: avoid; }
+.qrm-qr-card svg { width: 100%; height: auto; display: block; }
+.qrm-qr-cap { font-weight: 600; margin-bottom: 6px; color: #2f5d50; }
+.qrm-qr-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.qrm-qr-card figcaption b { font-size: 20px; }
+.qrm-qr-card figcaption span { color: #646970; font-size: 12px; }
+@media print {
+  #adminmenumain, #wpadminbar, #wpfooter, .qrm-qr-form, .qrm-qr-page > h1, .qrm-qr-page > p, .notice { display: none !important; }
+  #wpcontent, #wpbody-content { margin: 0 !important; padding: 0 !important; }
+  .qrm-qr-grid { grid-template-columns: repeat(3, 1fr); }
+  .qrm-qr-card { border: 1px dashed #999; }
+}

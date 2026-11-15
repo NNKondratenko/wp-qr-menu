@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    name: Cart logic tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+
+  php:
+    name: PHP syntax (7.4 and 8.3)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.3"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker run --rm -v "$PWD/qr-menu-cart:/p" php:${{ matrix.php }}-cli sh -c 'for f in $(find /p -name "*.php"); do php -l "$f" || exit 1; done'
+
+  wordpress:
+    name: Real WordPress (Docker)
+    needs: [js, php]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install, activate, seed, render, check
+        run: bash test/wp/run.sh
+      - name: Screenshots (theme + admin)
+        env:
+          CHROME_PATH: google-chrome
+          SHOTS_DIR: wp-shots
+        run: node scripts/screenshots.mjs wp
+      - name: WordPress logs on failure
+        if: failure()
+        run: cd test/wp && docker compose logs wordpress | tail -100
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: wp-shots
+          path: |
+            wp-shots
+            test/wp/debug.log
+
+  pages:
+    name: Demo on GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: [wordpress]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  release:
+    name: Plugin ZIP
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [wordpress]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: zip -r qr-menu-cart.zip qr-menu-cart -x '*.DS_Store'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" qr-menu-cart.zip --title "QR-меню с корзиной $GITHUB_REF_NAME" --notes "Плагин WordPress: Плагины → Добавить новый → Загрузить плагин → qr-menu-cart.zip."

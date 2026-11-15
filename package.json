@@ -1,0 +1,10 @@
+{
+  "name": "wp-qr-menu",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "demo": "node scripts/build-demo.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build-demo.mjs",
+    "screenshots": "node scripts/build-demo.mjs && node scripts/screenshots.mjs"
+  }
+}

@@ -1,0 +1,116 @@
+/* QR Menu — scoped to .qrm so it doesn't fight the theme. Override the variables in the theme's CSS. */
+:where(.qrm, .qrm-hub) { /* zero specificity: any theme rule overrides these defaults */
+  --qrm-accent: #2f5d50;
+  --qrm-accent-ink: #fff;
+  --qrm-gold: #b7863f;
+  --qrm-ink: #1f2522;
+  --qrm-muted: #6b736f;
+  --qrm-card: #fff;
+  --qrm-bg-soft: #f4f1ea;
+  --qrm-line: #e6e1d6;
+  --qrm-radius: 16px;
+  --qrm-sticky-top: 0px; /* set to the height of a fixed site header */
+  color: var(--qrm-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.qrm *, .qrm-hub * { box-sizing: border-box; }
+.qrm button { font: inherit; cursor: pointer; }
+
+.qrm-head { margin: 0 0 12px; }
+.qrm-title { margin: 0; font-size: 1.8em; letter-spacing: .01em; }
+.qrm-sub { margin: 4px 0 0; color: var(--qrm-muted); }
+
+.qrm-nav {
+  position: sticky; top: var(--qrm-sticky-top); z-index: 5;
+  display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin: 0 0 6px;
+  background: linear-gradient(var(--qrm-page-bg, #fff) 80%, transparent);
+  scrollbar-width: none;
+}
+.qrm-nav::-webkit-scrollbar { display: none; }
+.qrm-chip {
+  flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--qrm-line);
+  color: var(--qrm-ink); text-decoration: none; background: var(--qrm-card); white-space: nowrap; font-size: .95em;
+}
+.qrm-chip.is-on { background: var(--qrm-accent); border-color: var(--qrm-accent); color: var(--qrm-accent-ink); }
+
+.qrm-section { scroll-margin-top: calc(var(--qrm-sticky-top) + 64px); margin: 18px 0 26px; }
+.qrm-h { margin: 0 0 12px; font-size: 1.3em; display: flex; align-items: center; gap: 10px; }
+.qrm-h::after { content: ''; flex: 1; height: 1px; background: var(--qrm-line); }
+.qrm-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+.qrm-item {
+  display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px; border-radius: var(--qrm-radius);
+  background: var(--qrm-card); border: 1px solid var(--qrm-line); transition: border-color .2s, box-shadow .2s;
+}
+.qrm-item.is-in { border-color: var(--qrm-accent); box-shadow: 0 0 0 1px var(--qrm-accent) inset; }
+.qrm-pic { width: 92px; height: 92px; border-radius: 12px; overflow: hidden; background: var(--qrm-bg-soft); display: grid; place-items: center; }
+.qrm-pic img { width: 100%; height: 100%; object-fit: cover; }
+.qrm-emoji { font-size: 46px; line-height: 1; }
+.qrm-body { display: flex; flex-direction: column; min-width: 0; }
+.qrm-name { margin: 0; font-size: 1.05em; }
+.qrm-desc { margin: 3px 0 0; color: var(--qrm-muted); font-size: .9em; }
+.qrm-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+.qrm-unit { color: var(--qrm-muted); font-size: .85em; }
+.qrm-tag { font-size: .75em; padding: 2px 8px; border-radius: 999px; background: var(--qrm-bg-soft); color: var(--qrm-muted); }
+.qrm-row { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.qrm-price { font-size: 1.1em; white-space: nowrap; }
+.qrm-step { display: inline-flex; align-items: center; gap: 4px; }
+.qrm-add { border: 1px solid var(--qrm-accent); color: var(--qrm-accent); background: transparent; border-radius: 999px; padding: 6px 12px; font-weight: 600; }
+.qrm-pm { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--qrm-accent); color: var(--qrm-accent-ink); font-size: 20px; line-height: 1; }
+.qrm-q { min-width: 26px; text-align: center; font-weight: 700; }
+
+.qrm-btn { border: 0; border-radius: 999px; padding: 10px 18px; background: var(--qrm-accent); color: var(--qrm-accent-ink); font-weight: 600; }
+.qrm-ghost { background: transparent; color: var(--qrm-muted); border: 1px solid var(--qrm-line); }
+
+.qrm-has-bar { padding-bottom: 84px; }
+.qrm-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 50;
+  width: min(560px, calc(100% - 24px)); display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 10px 10px 18px; border-radius: 999px; background: var(--qrm-ink); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.qrm-bar[hidden] { display: none; }
+.qrm-bar .qrm-btn { background: var(--qrm-gold); color: #fff; white-space: nowrap; padding: 10px 14px; }
+.qrm-bar-sum { font-size: .95em; }
+.qrm-bar-sum { font-weight: 600; }
+
+.qrm-sheet { position: fixed; inset: 0; z-index: 100; background: rgba(15, 20, 18, .55); display: grid; place-items: end center; }
+.qrm-sheet[hidden] { display: none; }
+.qrm-sheet-in {
+  width: min(640px, 100%); max-height: 100%; overflow: auto; background: #fffdf8; color: var(--qrm-ink);
+  border-radius: 22px 22px 0 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); font-size: 18px;
+}
+.qrm-sheet-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qrm-sheet-top h3 { margin: 0; flex: 1; font-size: 1.4em; }
+.qrm-back { border: 0; background: var(--qrm-bg-soft); width: 40px; height: 40px; border-radius: 50%; font-size: 20px; }
+.qrm-table { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.qrm-table input { width: 4.5em; font: inherit; font-weight: 700; text-align: center; padding: 6px; border-radius: 10px; border: 2px solid var(--qrm-line); }
+.qrm-lines { list-style: none; margin: 16px 0; padding: 0; }
+.qrm-lines li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 8px; padding: 10px 0; border-bottom: 1px dashed var(--qrm-line); align-items: baseline; }
+.qrm-lines small { color: var(--qrm-muted); }
+.qrm-l-q { font-weight: 800; color: var(--qrm-accent); }
+.qrm-l-s { white-space: nowrap; }
+.qrm-empty { display: block !important; color: var(--qrm-muted); }
+.qrm-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.3em; }
+.qrm-total b { font-size: 1.3em; }
+.qrm-note { margin: 14px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--qrm-bg-soft); font-size: .85em; }
+.qrm-timer { margin: 0 0 14px; color: var(--qrm-muted); font-size: .8em; }
+.qrm-sheet-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.qrm-lock { overflow: hidden; }
+
+.qrm-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 120; background: var(--qrm-ink); color: #fff; padding: 10px 16px; border-radius: 12px; }
+
+/* Price hub: three tiles (Ресторан · СПА · Услуги) */
+.qrm-hub { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.qrm-tile {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px; min-height: 170px; border-radius: 20px;
+  text-decoration: none; color: var(--qrm-ink); background: var(--qrm-bg-soft); border: 1px solid var(--qrm-line); overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.qrm-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.qrm-tile-icon { font-size: 40px; line-height: 1; }
+.qrm-tile-title { font-size: 1.35em; font-weight: 700; margin-top: auto; }
+.qrm-tile-text { color: var(--qrm-muted); }
+.qrm-tile::after { content: '→'; position: absolute; right: 20px; top: 18px; color: var(--qrm-gold); font-size: 1.3em; }
+
+@media (prefers-reduced-motion: reduce) { .qrm *, .qrm-hub * { transition: none !important; } }
