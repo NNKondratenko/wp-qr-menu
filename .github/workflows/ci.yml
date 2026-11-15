@@ -93,4 +93,5 @@ jobs:
       - run: zip -r qr-menu-cart.zip qr-menu-cart -x '*.DS_Store'
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" qr-menu-cart.zip --title "QR-меню с корзиной $GITHUB_REF_NAME" --notes "Плагин WordPress: Плагины → Добавить новый → Загрузить плагин → qr-menu-cart.zip."
+        run: |
+          gh release create "$GITHUB_REF_NAME" qr-menu-cart.zip --title "QR-меню с корзиной $GITHUB_REF_NAME" --notes "Плагин WordPress: Плагины → Добавить новый → Загрузить плагин → qr-menu-cart.zip."
