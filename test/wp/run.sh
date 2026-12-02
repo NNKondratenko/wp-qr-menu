@@ -11,7 +11,7 @@ fail() { echo "FAIL: $*"; exit 1; }
 docker compose up -d db wordpress
 for i in $(seq 1 60); do curl -fsS -o /dev/null "$URL/wp-admin/install.php" && break; sleep 2; done
 
-wp core install --url="$URL" --title="Усадьба «Демо»" --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email
+wp core install --url="$URL" --title="Усадьба «Берёзки»" --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email
 wp language core install ru_RU --activate || echo "(no ru_RU language pack, continuing in English)"
 wp plugin activate qr-menu-cart
 wp eval-file /tests/seed.php

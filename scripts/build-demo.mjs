@@ -30,7 +30,7 @@ const page = (file, title, body) =>
 <main>
 ${body}
 </main>
-<footer class="site">Демо плагина «QR-меню с корзиной» для WordPress · <a href="https://github.com/NNKondratenko/wp-qr-menu">исходники</a></footer>
+<footer class="site">Плагин «QR-меню с корзиной» для WordPress · <a href="https://github.com/NNKondratenko/wp-qr-menu">исходники</a></footer>
 <script src="assets/cart-core.js"></script>
 <script src="assets/qr-menu.js"></script>
 </body>
